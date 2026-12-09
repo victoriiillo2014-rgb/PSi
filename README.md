@@ -45,6 +45,10 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
+## Crear el ejecutable en Windows
+
+En Windows, instala Python 3.10 o posterior y ejecuta `build.bat`. El script crea un entorno virtual, instala las dependencias, ejecuta las pruebas automatizadas y, si todo termina correctamente, genera `dist\\PhotoSign.exe`.
+
 ## Criterios de desarrollo
 
 - Una función cada vez; probar antes de ampliar.
