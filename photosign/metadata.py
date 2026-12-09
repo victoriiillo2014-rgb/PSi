@@ -25,7 +25,7 @@ def validate_image_path(path: str | Path) -> Path:
 
 def _decode(value: Any) -> str:
     if isinstance(value, bytes):
-        return value.decode("utf-8", errors="replace").rstrip("\\x00")
+        return value.decode("utf-8", errors="replace").rstrip("\x00")
     return str(value)
 
 def read_metadata(path: str | Path) -> dict[str, str]:
