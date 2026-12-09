@@ -71,8 +71,6 @@ class PhotoSignApp:
             self.preview_ref = ImageTk.PhotoImage(preview)
             self.preview.configure(image=self.preview_ref, text="")
             self.path_label.configure(text=str(path))
-            for key, value in read_metadata(path).items():
-                pass
             self._refresh()
             for key, variable in self.fields.items():
                 variable.set(editable_values(path).get(key, ""))
