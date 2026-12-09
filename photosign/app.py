@@ -75,7 +75,7 @@ class PhotoSignApp:
             for key, variable in self.fields.items():
                 variable.set(editable_values(path).get(key, ""))
         except Exception as exc:
-            messagebox.showerror("PhotoSign", f"No se pudo cargar la imagen:\\n{exc}")
+            messagebox.showerror("PhotoSign", f"No se pudo cargar la imagen:\n{exc}")
 
     def _refresh(self):
         for item in self.table.get_children(): self.table.delete(item)
@@ -98,7 +98,7 @@ class PhotoSignApp:
                 variable.set(values.get(key, ""))
             messagebox.showinfo("PhotoSign", "Información descriptiva importada. Revisa los campos y guarda.")
         except Exception as exc:
-            messagebox.showerror("PhotoSign", f"No se pudo importar:\\n{exc}")
+            messagebox.showerror("PhotoSign", f"No se pudo importar:\n{exc}")
 
     def save_as(self):
         if not self.current_path:
@@ -113,9 +113,9 @@ class PhotoSignApp:
         try:
             saved = save_image(self.current_path, name,
                                {key: var.get() for key, var in self.fields.items()})
-            messagebox.showinfo("PhotoSign", f"Imagen guardada en:\\n{saved}")
+            messagebox.showinfo("PhotoSign", f"Imagen guardada en:\n{saved}")
         except Exception as exc:
-            messagebox.showerror("PhotoSign", f"No se pudo guardar:\\n{exc}")
+            messagebox.showerror("PhotoSign", f"No se pudo guardar:\n{exc}")
 
     def run(self):
         self.root.mainloop()
