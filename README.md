@@ -1,26 +1,29 @@
-# PhotoSign 0.2
+# PhotoSign 0.2b
 
-Explorador de metadatos de imágenes y editor limitado de información descriptiva.
+Explorador de metadatos de imágenes, indicadores de IA/procedencia y editor limitado de información descriptiva.
 
-## Funciones de 0.2
+## Funciones de 0.2b
 
 - Lectura de imágenes JPEG, WebP, PNG y TIFF.
-- Exploración agrupada de datos de archivo, dimensiones, EXIF, GPS, IPTC IIM, XMP e ICC cuando los bloques pueden reconocerse.
-- Huella SHA-256 del archivo para identificar exactamente el fichero inspeccionado.
-- Panel de indicadores de IA y procedencia: busca menciones textuales conocidas y referencias C2PA/Content Credentials. No es un detector visual de IA ni valida criptográficamente credenciales.
+- Exploración agrupada de archivo, dimensiones, EXIF, GPS, IPTC IIM, XMP e ICC cuando los bloques pueden reconocerse.
+- Huella SHA-256.
+- Panel de IA y procedencia con exactamente tres indicadores: Software/etiqueta IA, SynthID y C2PA/Content Credentials.
+- Diagnóstico combinado: sin indicios detectados, hay indicios, declaraciones coincidentes de IA o resultado insuficiente.
+- Cada indicador muestra el texto/dato localizado cuando está disponible, junto con su interpretación y límites. No se valida la firma C2PA ni se detecta técnicamente la marca de agua SynthID.
 - Edición de descripción, autor y copyright EXIF para JPEG y WebP.
-- Importación limitada a esos tres campos descriptivos desde otra imagen JPEG/WebP.
-- Guardado como copia; nunca sobrescribe el original.
+- Guardar sobrescribe el archivo cargado tras confirmación; Guardar como crea una copia. Si se localizan referencias C2PA, el guardado se bloquea para no eliminar o invalidar credenciales de procedencia.
+- La importación de metadatos descriptivos se ha retirado temporalmente.
+- Ventana maximizada al arrancar.
 
-## Límites deliberados
+## Límites
 
-Los metadatos son declaraciones del propio archivo y pueden faltar, alterarse o eliminarse. La ausencia de etiquetas, C2PA o nombres de generadores no demuestra que una imagen sea una fotografía auténtica. La mención textual de SynthID no equivale a detectar la marca de agua. La lectura C2PA de esta versión solo localiza marcadores; no verifica firmas, certificados ni cadena de confianza.
+Los metadatos son declaraciones del propio archivo y pueden faltar, alterarse o eliminarse. «No se han detectado indicios» no demuestra autenticidad. La coincidencia de software y mención textual SynthID se muestra como declaraciones coincidentes, no como prueba criptográfica. La lectura C2PA solo localiza marcadores; no verifica firmas, certificados ni cadena de confianza.
 
-No se copian ni falsifican datos de captura, GPS, modelo de cámara, identificadores de origen, marcas de agua ni credenciales criptográficas. La edición queda limitada a campos descriptivos.
+No se copian ni falsifican datos de captura, GPS, cámara, marcas de agua ni credenciales criptográficas.
 
 ## Formatos
 
-| Formato | Lectura | Edición descriptiva |
+| Formato | Lectura | Edición |
 |---|---:|---:|
 | JPEG | Sí | Sí |
 | WebP | Sí | Sí |
@@ -36,4 +39,4 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-En Windows, ejecutar `build.bat`. Las pruebas se ejecutan antes de generar `dist\\PhotoSign.exe`.
+En Windows, ejecutar `build.bat`.

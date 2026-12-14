@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo === PhotoSign 0.2 - compilacion Windows ===
+echo === PhotoSign 0.2b - compilacion Windows ===
 if not exist ".venv" (
     py -3 -m venv .venv
     if errorlevel 1 goto error

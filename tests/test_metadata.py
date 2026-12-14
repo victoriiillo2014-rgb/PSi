@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 from photosign.metadata import (editable_values, import_descriptive_metadata,
     read_metadata, save_image, validate_image_path)
-from photosign.provenance import inspect_provenance
+from photosign.provenance import inspect_provenance, evaluate_provenance
 
 class MetadataTests(unittest.TestCase):
     def setUp(self):
@@ -49,6 +49,6 @@ class MetadataTests(unittest.TestCase):
     def test_provenance_is_cautious(self):
         p = self.root / "ai.jpg"; p.write_bytes(b"not image but marker Adobe Firefly")
         rows = inspect_provenance(p, {})
-        self.assertTrue(any("No concluyente" in row[1] for row in rows))
+        self.assertEqual(evaluate_provenance(rows)[0], "HAY INDICIOS DE IA")
 
 if __name__ == "__main__": unittest.main()
