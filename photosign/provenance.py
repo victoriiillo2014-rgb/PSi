@@ -31,7 +31,7 @@ def _raw_text_hits(raw: bytes, terms: tuple[bytes, ...]) -> list[str]:
         for match in re.finditer(re.escape(term), raw, re.IGNORECASE):
             start, end = max(0, match.start() - 90), min(len(raw), match.end() + 180)
             fragment = raw[start:end]
-            fragment = re.sub(rb"[^\x20-\x7e\\t]", b" ", fragment)
+            fragment = re.sub(rb"[^\x20-\x7e]", b" ", fragment)
             text = re.sub(r"\s+", " ", fragment.decode("ascii", errors="ignore")).strip()
             if text and text not in hits:
                 hits.append(text[:260])
