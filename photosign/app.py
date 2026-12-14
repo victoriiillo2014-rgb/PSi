@@ -217,8 +217,15 @@ class PhotoSignApp:
             return False
         return True
 
+    def _has_c2pa_marker(self):
+        value = self.metadata.get("Procedencia", {}).get("Credenciales C2PA", "")
+        return value.startswith("Se han detectado")
+
     def save_overwrite(self):
         if not self._ensure_editable():
+            return
+        if self._has_c2pa_marker():
+            messagebox.showwarning("PhotoSign", "Se ha localizado una referencia C2PA. El guardado queda bloqueado para no eliminar ni invalidar esos datos de procedencia.")
             return
         if not messagebox.askyesno("Confirmar sustitución", f"Se sobrescribirá la imagen cargada:\n{self.current_path}\n\nSe conservan EXIF e ICC cuando es posible, pero otros bloques (incluidas posibles credenciales C2PA) pueden perderse. ¿Continuar?"):
             return
@@ -239,6 +246,9 @@ class PhotoSignApp:
 
     def save_as(self):
         if not self._ensure_editable():
+            return
+        if self._has_c2pa_marker():
+            messagebox.showwarning("PhotoSign", "Se ha localizado una referencia C2PA. El guardado queda bloqueado para no eliminar ni invalidar esos datos de procedencia.")
             return
         suffix = self.current_path.suffix.lower()
         name = filedialog.asksaveasfilename(title="Guardar imagen como", initialfile=f"{self.current_path.stem}_editada{suffix}", defaultextension=suffix, filetypes=EDIT_TYPES)
