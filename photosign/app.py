@@ -1,4 +1,4 @@
-"""Interfaz PhotoSign 0.3: explorador, procedencia y edición descriptiva."""
+"""Interfaz PhotoSign 0.2b: explorador, procedencia y edición descriptiva."""
 from pathlib import Path
 import os
 import tempfile
@@ -16,7 +16,7 @@ EDIT_TYPES = [("JPEG y WebP", "*.jpg *.jpeg *.webp")]
 class PhotoSignApp:
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("PhotoSign 0.3 | VickIA")
+        self.root.title("PhotoSign 0.2b | VickIA")
         self.root.geometry("1280x820")
         self.root.minsize(1000, 680)
         self.root.configure(bg="#0b1428")
@@ -60,7 +60,7 @@ class PhotoSignApp:
         header = ttk.Frame(root, padding=(18, 14))
         header.grid(row=0, column=0, sticky="ew")
         ttk.Label(header, text="PhotoSign", style="Title.TLabel").pack(side="left")
-        ttk.Label(header, text="0.3  ·  EXPLORADOR DE METADATOS", style="Sub.TLabel").pack(side="left", padx=14, pady=(10, 0))
+        ttk.Label(header, text="0.2b  ·  EXPLORADOR DE METADATOS", style="Sub.TLabel").pack(side="left", padx=14, pady=(10, 0))
         ttk.Button(header, text="Abrir imagen", command=self.load).pack(side="right")
 
         body = ttk.Frame(root, padding=(14, 0, 14, 14))
@@ -220,7 +220,7 @@ class PhotoSignApp:
     def save_overwrite(self):
         if not self._ensure_editable():
             return
-        if not messagebox.askyesno("Confirmar sustitución", f"Se sobrescribirá la imagen cargada:\n{self.current_path}\n\nEsta acción sustituirá el archivo original. ¿Continuar?"):
+        if not messagebox.askyesno("Confirmar sustitución", f"Se sobrescribirá la imagen cargada:\n{self.current_path}\n\nSe conservan EXIF e ICC cuando es posible, pero otros bloques (incluidas posibles credenciales C2PA) pueden perderse. ¿Continuar?"):
             return
         temp_path = None
         try:
