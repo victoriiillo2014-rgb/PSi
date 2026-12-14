@@ -22,6 +22,13 @@ class ProvenanceTests(unittest.TestCase):
         self.assertIn("ES IA", result)
         self.assertIn("mención textual", explanation)
 
+    def test_exact_metadata_value_is_shown(self):
+        rows = inspect_provenance(self.make_file(b"plain image"), {
+            "EXIF": {"Software": "Adobe Firefly 4.2"}
+        })
+        software = rows[0]
+        self.assertIn("EXIF · Software: Adobe Firefly 4.2", software[2])
+
     def test_single_positive_is_indications(self):
         rows = inspect_provenance(self.make_file(b"Adobe Firefly"), {})
         result, _ = evaluate_provenance(rows)
