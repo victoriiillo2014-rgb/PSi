@@ -1,2 +1,2 @@
-"""PhotoSign: lectura y edición de metadatos de imagen."""
-__version__ = "0.1"
+"""PhotoSign: explorador y editor prudente de metadatos."""
+__version__ = "0.2.0"

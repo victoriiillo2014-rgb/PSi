@@ -1,9 +1,14 @@
-# Pruebas iniciales de PhotoSign 0.1
+# Pruebas PhotoSign 0.2
 
-1. Abrir JPEG y WebP válidos.
-2. Verificar que se rechazan PNG, BMP y archivos con extensión falsa.
-3. Editar descripción, autor y copyright y guardar como copia.
-4. Confirmar que el original permanece intacto.
-5. Importar esos tres campos desde otra imagen JPEG o WebP.
-6. Confirmar que no se copian fecha de captura, modelo/fabricante de cámara, GPS, software ni credenciales criptográficas.
-7. Probar destinos JPEG y WebP y revisar transparencia al convertir a JPEG.
+Las pruebas automatizadas verifican:
+
+1. Lectura de imágenes JPEG, WebP, PNG y TIFF.
+2. Extracción de dimensiones y huella SHA-256.
+3. Lectura y edición descriptiva EXIF en JPEG/WebP.
+4. Restricción de edición a JPEG/WebP, aunque PNG/TIFF se puedan inspeccionar.
+5. Importación limitada a descripción, autor y copyright.
+6. Guardado como copia y conservación del original.
+7. Rechazo de extensiones/formato falsos y prevención de sobrescritura.
+8. Mensajes de procedencia prudentes: ninguna ausencia de marcador se interpreta como prueba de autenticidad.
+
+Ejecutar con `python -m unittest discover -s tests -v`.

@@ -1,58 +1,39 @@
-# PhotoSign 0.1
+# PhotoSign 0.2
 
-Aplicación de escritorio para Windows destinada a leer, interpretar y editar metadatos descriptivos de imágenes JPEG y WebP.
+Explorador de metadatos de imágenes y editor limitado de información descriptiva.
 
-## Alcance de PhotoSign 0.1
+## Funciones de 0.2
 
-Flujo básico:
-1. Cargar una imagen JPEG o WebP.
-2. Visualizar sus metadatos disponibles.
-3. Editar los campos descriptivos admitidos.
-4. Usar **Importar de…** para cargar una imagen de referencia y copiar automáticamente los campos descriptivos compatibles.
-5. Usar **Guardar como…** para elegir carpeta y nombre de salida.
+- Lectura de imágenes JPEG, WebP, PNG y TIFF.
+- Exploración agrupada de datos de archivo, dimensiones, EXIF, GPS, IPTC IIM, XMP e ICC cuando los bloques pueden reconocerse.
+- Huella SHA-256 del archivo para identificar exactamente el fichero inspeccionado.
+- Panel de indicadores de IA y procedencia: busca menciones textuales conocidas y referencias C2PA/Content Credentials. No es un detector visual de IA ni valida criptográficamente credenciales.
+- Edición de descripción, autor y copyright EXIF para JPEG y WebP.
+- Importación limitada a esos tres campos descriptivos desde otra imagen JPEG/WebP.
+- Guardado como copia; nunca sobrescribe el original.
 
-### Límites de seguridad e integridad
+## Límites deliberados
 
-PhotoSign no falsifica ni trasplanta firmas, certificados, credenciales de autenticidad, marcas de agua de procedencia ni datos de captura de cámara para presentar una imagen como si tuviera otro origen. La importación desde una referencia se limita a campos descriptivos editables (por ejemplo, descripción, autoría declarada y copyright); no copia fabricante/modelo de cámara, fecha de captura, software generador ni credenciales criptográficas.
+Los metadatos son declaraciones del propio archivo y pueden faltar, alterarse o eliminarse. La ausencia de etiquetas, C2PA o nombres de generadores no demuestra que una imagen sea una fotografía auténtica. La mención textual de SynthID no equivale a detectar la marca de agua. La lectura C2PA de esta versión solo localiza marcadores; no verifica firmas, certificados ni cadena de confianza.
 
-La ausencia de un indicador no demuestra que una imagen sea una fotografía auténtica.
+No se copian ni falsifican datos de captura, GPS, modelo de cámara, identificadores de origen, marcas de agua ni credenciales criptográficas. La edición queda limitada a campos descriptivos.
 
-## Formatos admitidos
+## Formatos
 
-- JPEG (.jpg, .jpeg)
-- WebP (.webp)
+| Formato | Lectura | Edición descriptiva |
+|---|---:|---:|
+| JPEG | Sí | Sí |
+| WebP | Sí | Sí |
+| PNG | Sí | No |
+| TIFF | Sí | No |
 
-No se admiten otros formatos en esta versión.
+## Ejecutar
 
-## Arquitectura
-
-- `main.py`: punto de entrada.
-- `photosign/app.py`: interfaz de escritorio.
-- `photosign/metadata.py`: lectura, edición y guardado de metadatos.
-- `tests/`: pruebas del motor de metadatos.
-
-La interfaz y el motor de metadatos se mantienen separados para facilitar pruebas y futuras ampliaciones.
-
-## Requisitos
-
-- Python 3.10 o posterior.
-- Dependencias indicadas en `requirements.txt`.
-
-## Ejecutar desde código
+Python 3.10+:
 
 ```bash
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Crear el ejecutable en Windows
-
-En Windows, instala Python 3.10 o posterior y ejecuta `build.bat`. El script crea un entorno virtual, instala las dependencias, ejecuta las pruebas automatizadas y, si todo termina correctamente, genera `dist\\PhotoSign.exe`.
-
-## Criterios de desarrollo
-
-- Una función cada vez; probar antes de ampliar.
-- No romper funciones ya verificadas.
-- Registrar por separado incidencias de interfaz y de procesamiento.
-- Mantener el original intacto: guardar siempre mediante **Guardar como…**.
-- No añadir funciones fuera del alcance de 0.1.
+En Windows, ejecutar `build.bat`. Las pruebas se ejecutan antes de generar `dist\\PhotoSign.exe`.
