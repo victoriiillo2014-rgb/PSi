@@ -1,4 +1,4 @@
-"""Punto de entrada de PhotoSign 0.1."""
+"""Punto de entrada de PhotoSign 0.2."""
 from photosign.app import PhotoSignApp
 
 if __name__ == "__main__":
