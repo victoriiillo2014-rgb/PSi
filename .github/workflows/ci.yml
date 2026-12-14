@@ -1,4 +1,4 @@
-name: PhotoSign 0.2 tests and Windows build
+name: PhotoSign 0.3 tests and Windows build
 
 on:
   push:
@@ -50,6 +50,6 @@ jobs:
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: PhotoSign-0.2-Windows
+          name: PhotoSign-0.3-Windows
           path: dist/PhotoSign.exe
           if-no-files-found: error
