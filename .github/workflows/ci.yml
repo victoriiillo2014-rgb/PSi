@@ -1,4 +1,4 @@
-name: PhotoSign 0.3 tests and Windows build
+name: PhotoSign 0.2b tests and Windows build
 
 on:
   push:
