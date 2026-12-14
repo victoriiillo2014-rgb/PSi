@@ -1,4 +1,4 @@
-name: PhotoSign 0.2b tests and Windows build
+name: PhotoSign 0.2b tests and portable Windows build
 
 on:
   push:
@@ -45,11 +45,20 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
-      - name: Build PhotoSign executable
-        run: pyinstaller --noconfirm --clean --onefile --windowed --name PhotoSign main.py
-      - name: Upload executable
+      - name: Build portable PhotoSign folder
+        run: pyinstaller --noconfirm --clean --onedir --contents-directory Internal --windowed --name PhotoSign --icon assets/PhotoSign.ico --add-data "assets/PhotoSign.ico;assets" main.py
+      - name: Verify portable layout and create ZIP
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dist/PhotoSign/PhotoSign.exe")) { throw "PhotoSign.exe no encontrado en la raiz del paquete" }
+          if (!(Test-Path "dist/PhotoSign/Internal")) { throw "Falta la carpeta Internal" }
+          if (!(Test-Path "dist/PhotoSign/Internal/assets/PhotoSign.ico")) { throw "Falta el icono dentro de Internal" }
+          $rootItems = @(Get-ChildItem "dist/PhotoSign" -Force | Select-Object -ExpandProperty Name | Sort-Object)
+          if (($rootItems -join ",") -ne "Internal,PhotoSign.exe") { throw "La raiz del paquete no contiene unicamente PhotoSign.exe e Internal: $($rootItems -join ', ')" }
+          Compress-Archive -Path "dist/PhotoSign/*" -DestinationPath "dist/PhotoSign-0.2b-Windows.zip" -Force
+      - name: Upload portable ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: PhotoSign-0.3-Windows
-          path: dist/PhotoSign.exe
+          name: PhotoSign-0.2b-Windows
+          path: dist/PhotoSign-0.2b-Windows.zip
           if-no-files-found: error

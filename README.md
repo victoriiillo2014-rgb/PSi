@@ -15,6 +15,21 @@ Explorador de metadatos de imágenes, indicadores de IA/procedencia y editor lim
 - La importación de metadatos descriptivos se ha retirado temporalmente.
 - Ventana maximizada al arrancar.
 
+## Estructura portable de Windows
+
+El paquete distribuido contiene únicamente estos dos elementos en la raíz:
+
+```text
+PhotoSign/
+├── PhotoSign.exe
+└── Internal/
+    ├── assets/
+    │   └── PhotoSign.ico
+    └── (bibliotecas y componentes internos de ejecución)
+```
+
+No es una compilación de un solo archivo: `Internal` contiene las bibliotecas y recursos que necesita el ejecutable. Para mover o copiar PhotoSign, conserva siempre la carpeta `Internal` junto a `PhotoSign.exe`. No requiere instalar Python.
+
 ## Límites
 
 Los metadatos son declaraciones del propio archivo y pueden faltar, alterarse o eliminarse. «No se han detectado indicios» no demuestra autenticidad. La coincidencia de software y mención textual SynthID se muestra como declaraciones coincidentes, no como prueba criptográfica. La lectura C2PA solo localiza marcadores; no verifica firmas, certificados ni cadena de confianza.
@@ -30,7 +45,7 @@ No se copian ni falsifican datos de captura, GPS, cámara, marcas de agua ni cre
 | PNG | Sí | No |
 | TIFF | Sí | No |
 
-## Ejecutar
+## Ejecutar desde código
 
 Python 3.10+:
 
@@ -39,4 +54,4 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-En Windows, ejecutar `build.bat`.
+En Windows, ejecutar `build.bat`. El resultado se genera en `dist/PhotoSign/`, con `PhotoSign.exe` y `Internal/`.
