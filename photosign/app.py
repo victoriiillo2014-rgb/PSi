@@ -1,6 +1,7 @@
 """Interfaz PhotoSign 0.2b: explorador, procedencia y edición descriptiva."""
 from pathlib import Path
 import os
+import sys
 import tempfile
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -21,12 +22,24 @@ class PhotoSignApp:
         self.root.minsize(1000, 680)
         self.root.configure(bg="#0b1428")
         self._maximize()
+        self._set_window_icon()
         self.current_path: Path | None = None
         self.preview_ref = None
         self.fields = {name: tk.StringVar() for name in EDITABLE_TAGS}
         self.metadata = {}
         self._style()
         self._build()
+
+    def _set_window_icon(self):
+        if getattr(sys, "frozen", False):
+            icon_path = Path(sys.executable).resolve().parent / "Internal" / "assets" / "PhotoSign.ico"
+        else:
+            icon_path = Path(__file__).resolve().parents[1] / "assets" / "PhotoSign.ico"
+        if icon_path.is_file():
+            try:
+                self.root.iconbitmap(default=str(icon_path))
+            except tk.TclError:
+                pass
 
     def _maximize(self):
         try:
